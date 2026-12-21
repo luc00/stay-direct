@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "AreaLink": {
+      "title": "AreaLink",
+      "description": "A manually curated external link directing visitors to buy or rent properties in a specific area.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Display title for the link."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 2048,
+          "pattern": "^https?://.+",
+          "description": "Safe external HTTP/HTTPS destination URL."
+        },
+        "hostname": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 255,
+          "description": "Normalized domain hostname extracted from URL."
+        },
+        "purpose": {
+          "type": "string",
+          "enum": ["buy", "rent", "short_term"],
+          "description": "Listing category for this area link."
+        },
+        "area": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Neighborhood or district name."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "City name."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Country name."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 280,
+          "description": "Optional short note shown under the link."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified site owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the link was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the link was last updated."
+        }
+      },
+      "required": [
+        "title",
+        "url",
+        "hostname",
+        "purpose",
+        "area",
+        "city",
+        "country",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/areaLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/AreaLink" },
+      "description": "Publicly readable directory of buy & rent links writable strictly by the verified owner."
+    }
+  }
+}

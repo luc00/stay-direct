@@ -1,0 +1,6 @@
+{
+  "name": "StayOS Direct",
+  "description": "Curated worldwide directory of direct links by area.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
